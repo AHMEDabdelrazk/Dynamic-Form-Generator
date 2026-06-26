@@ -1,0 +1,23 @@
+.form-card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-card h3 {
+  margin-bottom: 8px;
+}
+
+.form-card button {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
