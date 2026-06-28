@@ -15,6 +15,7 @@ const FieldBuilderPage = () => {
   if (!form || !version) {
     return <h2>Version not found</h2>;
   }
+
   const handleAddField = (data: {
     label: string;
     name: string;
@@ -23,6 +24,16 @@ const FieldBuilderPage = () => {
     min?: number;
     max?: number;
   }) => {
+    if (
+      version.fields.some(
+        (field) =>
+          field.name.trim().toLowerCase() === data.name.trim().toLowerCase(),
+      )
+    ) {
+      alert("Field name must be unique.");
+      return;
+    }
+
     const field: Field = {
       id: uuid(),
 

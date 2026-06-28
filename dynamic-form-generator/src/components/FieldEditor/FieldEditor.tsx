@@ -16,8 +16,8 @@ interface FieldEditorProps {
 }
 
 const FieldEditor = ({ onSubmit }: FieldEditorProps) => {
-  const { register, handleSubmit } = useForm<Inputs>();
-
+  const { register, handleSubmit, watch } = useForm<Inputs>();
+  const fieldType = watch("type");
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <input placeholder="Label" {...register("label")} />
@@ -32,6 +32,8 @@ const FieldEditor = ({ onSubmit }: FieldEditorProps) => {
         <option value={FieldType.Email}>Email</option>
 
         <option value={FieldType.TextArea}>TextArea</option>
+
+        <option value={FieldType.Select}>Select</option>
       </select>
 
       <label>
@@ -39,23 +41,25 @@ const FieldEditor = ({ onSubmit }: FieldEditorProps) => {
         Required
       </label>
 
-      <input
-        type="number"
-        placeholder="Min"
-        {...register("min", {
-          valueAsNumber: true,
-        })}
-      />
+      {fieldType === FieldType.Number && (
+        <>
+          <label>Minimum Value</label>
 
-      <input
-        type="number"
-        placeholder="Max"
-        {...register("max", {
-          valueAsNumber: true,
-        })}
-      />
+          <input type="number" {...register("min", { valueAsNumber: true })} />
 
-      <input placeholder="Lookup Key" {...register("lookupKey")} />
+          <label>Maximum Value</label>
+
+          <input type="number" {...register("max", { valueAsNumber: true })} />
+        </>
+      )}
+
+      {fieldType === FieldType.Select && (
+        <>
+          <label>Lookup Key</label>
+
+          <input placeholder="countries" {...register("lookupKey")} />
+        </>
+      )}
 
       <button type="submit">Add Field</button>
     </form>
